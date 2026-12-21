@@ -87,7 +87,7 @@ body{background:radial-gradient(ellipse at 15% 0,#1c2533,transparent 620px),#0a0
 
 
 <button id="send" class="main" type="button">Отправить вопрос ИИ</button>
-<p id="progress" role="status"></p><button hidden id="clear" type="button">Очистить диалог</button>
+<p id="progress" role="status" style="white-space:pre-line"></p><a class="maxLink" href="https://autodocpro.deploya.ru/#chat" target="_blank" rel="noopener noreferrer">Открыть резервный чат AutoDocPro ↗</a><p style="font-size:14px">Если помощник не отвечает, скопируй вопрос и вставь его в резервном чате. Текст автоматически не переносится.</p><button hidden id="clear" type="button">Очистить диалог</button>
 <details id="past"><summary>История вопросов на этом устройстве</summary>
 <label><input type="checkbox" id="keep"> Сохранять последние 10 вопросов и ответов ИИ</label>
 <p class="note">История видна тем, кто пользуется этим браузером. Отключение удалит сохранённые записи.</p><div id="saved"></div><button type="button" id="forget">Удалить историю</button></details>
@@ -239,7 +239,7 @@ send.onclick=async()=>{
  last='Предыдущий вопрос — '+q+'\\nОтвет — '+answer.slice(0,1800)+'\\n';vehicle=v
  saveAnswer(q,answer);generated='';question.value=progress.textContent='';question.placeholder='Что ещё уточнить?';el('clear').hidden=false
  thread.lastChild.scrollIntoView({block:'start'})
- }catch{progress.textContent='Нет ответа. Вопрос сохранён в поле. Повтори попытку или выбери «Быстрый разбор».'}
+ }catch{progress.textContent='Чат не ответил. Вопрос остался в поле.\n\nБыстрый разбор по справочнику\n'+quick.slice(0,2).join('\n')}
  finally{send.classList.remove("waiting");send.textContent="Отправить вопрос ИИ";clearTimeout(timer);busy=send.disabled=question.disabled=el('clear').disabled=false}
 }
 
