@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saymondaymon1-cpu.github.io/autodocpro/sitemap.xml
