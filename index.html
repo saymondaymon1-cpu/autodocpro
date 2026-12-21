@@ -232,7 +232,7 @@ send.onclick=async()=>{
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),115000)
  try{
  question.value=q;const r=await fetch('https://autodocpro-chat.onrender.com/ask',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({question:'Авто — '+v.slice(0,180)+'\\n'+(v===vehicle?last:'')+'Вопрос — '+q})})
- if(r.status===429){progress.textContent='Много запросов. Попробуй через минуту.';return}
+ if(r.status===429){progress.textContent='Онлайн-чат временно занят. Повтори попытку через минуту.\n\nБыстрый разбор по справочнику\n'+quick.slice(0,2).join('\n');return}
  if(!r.ok)throw Error()
  const {answer}=await r.json();if(typeof answer!=='string'||!answer.trim())throw Error()
  for(const [idx,t] of [q,answer].entries()){const p=document.createElement('p');if(idx===1)p.className='aiAnswer';p.textContent=t;p.style.whiteSpace='pre-wrap';thread.append(p)}
