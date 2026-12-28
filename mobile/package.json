@@ -1,0 +1,1 @@
+{"name":"autodocpro-mobile","version":"1.0.0","private":true,"dependencies":{"@capacitor/android":"8.7.2","@capacitor/browser":"8.0.6","@capacitor/cli":"8.7.2","@capacitor/core":"8.7.2","@capacitor/ios":"8.7.2","@capacitor/local-notifications":"8.3.2","esbuild":"0.27.3","sharp":"0.34.5"}}
