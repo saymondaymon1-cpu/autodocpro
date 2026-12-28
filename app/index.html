@@ -1,0 +1,140 @@
+<!doctype html><html lang=ru><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name=theme-color content="#101215"><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content=AutoDocPro><meta name=robots content=noindex><title>AutoDocPro · Помощник водителя</title><link rel=manifest href=manifest.webmanifest><link rel=apple-touch-icon href=180.png><link rel=icon href=logo.svg>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101215;color:#f9fafb;font:16px/1.42 -apple-system,BlinkMacSystemFont,Arial,sans-serif;--orange:#ff702e;--card:#1c1f23;--muted:#aeb4bf;color-scheme:dark}header,main,nav{max-width:580px;margin:auto}header,nav,.line,.row,.btn,.tile,.primary,.ghost{display:flex;align-items:center;gap:10px}header{padding:calc(env(safe-area-inset-top) + 14px) 19px 13px;justify-content:space-between}strong{font-size:22px;font-weight:1000;letter-spacing:-1px;font-style:italic}strong i{color:var(--orange);letter-spacing:-1px;margin-right:5px}button,a,input,textarea,select{font:inherit;color:inherit;border:none;text-decoration:none;min-width:0;-webkit-tap-highlight-color:transparent}button,a{cursor:pointer;background:none;padding:0;text-align:left}button:active,a:active{opacity:.78}button:disabled{opacity:.6}button:focus-visible,a:focus-visible,input:focus,textarea:focus,select:focus{outline:2px solid var(--orange)}button,select{touch-action:manipulation}main{padding:0 17px calc(106px + env(safe-area-inset-bottom))}svg{width:23px;height:23px;flex:none}nav{background:#15171af7;position:fixed;bottom:0;left:0;right:0;z-index:5;padding:9px 6px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #303238;gap:0}nav button{flex:1;display:grid;justify-items:center;gap:5px;font-size:12px;color:var(--muted);padding:4px 0}nav .on,.orange{color:var(--orange)}.btn{font-size:13px;font-weight:600;border:1px solid #393c41;border-radius:30px;padding:8px 12px}.btn svg{height:17px;width:17px}.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:#090a0e;border:1px solid #32363a;height:clamp(252px,70vw,353px);display:flex;flex-direction:column;justify-content:space-between;padding:17px}.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#030507dc,transparent 39%,transparent 64%,#08090df2),url(hero.png) center 59%/cover}.hero button{display:flex;align-items:center;gap:7px;max-width:100%;font-weight:700}.hero b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero small{color:white;opacity:.85}.primary,.ghost{font-weight:700;justify-content:center;width:100%;border-radius:14px;padding:14px;background:var(--orange);color:#140e0a}.ghost{background:#30343a;color:white}.hero .primary{justify-content:space-between;padding:13px 16px}h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.15;letter-spacing:-.8px;margin:13px 0 18px}h2{font-size:20px;letter-spacing:-.4px;margin:22px 0 12px}h3{font-size:17px}small,.note,label{display:block;font-size:14px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile,.row,.panel,dialog{border:1px solid #2b2e34;background:var(--card);border-radius:18px;padding:16px}.tile{align-items:flex-start;flex-direction:column;gap:4px;font-weight:650}.tile svg{color:var(--orange);width:26px;height:26px;margin-bottom:10px}.tile small{font-weight:400;font-size:13px}.row{width:100%;gap:13px;margin-top:11px}.row span,.line span{flex:1;overflow-wrap:anywhere}.row>svg:first-child{color:var(--orange)}.row>svg:last-child{color:var(--muted);width:18px}.line{justify-content:space-between}.panel,form,.stack{display:grid;gap:13px;min-width:0;grid-template-columns:minmax(0,1fr)}.panel,.stack{margin:12px 0}textarea,input,select{display:block;width:100%;padding:13px;background:#121417;border:1px solid #41454b;border-radius:12px;margin-top:5px;font-size:16px}textarea{resize:vertical;min-height:100px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--orange);margin:0;flex:none}.wrap{display:flex;flex-wrap:wrap;gap:7px}dialog{color:white;width:min(92%,440px);max-height:85dvh;padding:21px}dialog::backdrop{background:#000a}.close{font-size:27px;padding:0 6px}.text{white-space:pre-wrap;overflow-wrap:anywhere}.bubble{border-radius:16px 16px 16px 2px;background:#23262a;padding:14px}.mine{background:#432719;margin-left:10%;border-radius:16px 16px 2px 16px}.danger{color:#ff9b70}.note{font-size:13px} .plain{font-size:14px;color:var(--orange);padding:8px 0}summary{cursor:pointer}img{width:100%;border-radius:10px}[hidden]{display:none!important}#toast{position:fixed;z-index:9;top:8%;width:90%;left:5%;text-align:center;background:#fff;color:#111;padding:12px;border-radius:12px}footer{text-align:center;font-size:12px;color:var(--muted);margin:20px 0} @media(max-width:360px){.tile{padding:11px}.hero{padding:12px}main{padding-inline:12px}nav button{font-size:11px}}
+</style></head><body><header><strong><i>///</i>AutoDocPro</strong><button class=btn id=install>Установить</button></header><main></main><nav></nav><dialog></dialog><div id=toast role=status hidden></div>
+<script src=guide.js></script><script>
+const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
+const paths={
+ home:'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',
+ chat:'M21 14a4 4 0 0 1-4 4H9l-6 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z M8 9h8M8 13h5',
+ scan:'M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3m0-4h5l2-5 4 10 2-5h5',
+ car:'M3 12 6 5h12l3 7v7H3Zm0 0h18M6 15h2m8 0h2M5 19v2m14-2v2',
+ calendar:'M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4m-7 8 2 2 4-4',
+ arrow:'M5 12h14m-6-6 6 6-6 6',right:'M9 5l7 7-7 7',plus:'M12 5v14m-7-7h14',
+ engine:'M2 10v7m0-3h3m0-5h3l2-3h6l2 3v3l4-2v9l-4-2v2H9l-4-4ZM10 3h6m-3 0v3',
+ tool:'M21 5a6 6 0 0 1-7 8L6 21a2.8 2.8 0 0 1-4-4l8-8a6 6 0 0 1 8-7l-4 4 3 3Z',
+ camera:'M2 7h5l2-3h6l2 3h5v13H2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6',box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M8 4l9 5'}
+const ico=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const tabs={home:'Главная',scan:'Проверка',chat:'Чат',car:'Гараж',calendar:'ТО'}
+const row=(k,title,sub,attr)=>'<button class=row '+attr+'>'+ico(k)+'<span><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span>'+ico('right')+'</button>'
+const tile=(k,title,sub,id)=>'<button class=tile data-go="'+id+'">'+ico(k)+title+'<small>'+sub+'</small></button>'
+let state={cars:[],id:'',tasks:[],history:[]},page='',draft='',busy=false,notice='',deferred
+const key='adp.mobile.v1'
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+let toastTimer
+function toast(msg){$('#toast').textContent=msg;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,3500)}
+function save(){try{localStorage.setItem(key,JSON.stringify({...state,history:state.keep?state.history:[]}))}catch{toast('Память устройства недоступна. Изменения действуют до закрытия.')}}
+const active=()=>state.cars.find(c=>c.id===state.id),vehicle=()=>active()?.name||'Авто не выбрано',km=n=>Number(n).toLocaleString('ru')+' км'
+function dialog(title,content){modal.innerHTML='<div class=line><h3>'+title+'</h3><button class=close aria-label="Закрыть" onclick="modal.close()">×</button></div><div class=stack>'+content+'</div>';modal.showModal()}
+const today=()=>{let d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+const tasks=()=>state.tasks.filter(x=>x.car===state.id).sort((a,b)=>a.date.localeCompare(b.date))
+const dateRu=x=>x.split('-').reverse().join('.')
+const when=x=>(x.date<today()?'Срок прошёл · ':x.date===today()?'Сегодня · ':'')+dateRu(x.date)
+function go(p){if(page==='chat'&&$('#q')&&!busy)draft=$('#q').value;page=p;location.hash=p;render();window.scrollTo(0,0)}
+window.onhashchange=()=>{let p=location.hash.slice(1)||'home';if(p!==page)go(p)}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)go(b.dataset.go)})
+function render(){
+ $('nav').innerHTML=Object.entries(tabs).map(([id,n])=>'<button data-go="'+id+'" class="'+(page===id?'on':'')+'">'+ico(id)+n+'</button>').join('')
+ let c=active(),task=tasks()[0]
+ if(page==='home')main.innerHTML=`<section class=hero><div><button data-go=car><b>${c?esc(c.name):'Добавить автомобиль'}</b>${ico(c?'right':'plus')}</button><small>${c?km(c.km):'Мой гараж'}</small></div><button class=primary data-go=chat>${ico('chat')} Задать вопрос ИИ ${ico('arrow')}</button></section>
+ <h2>Диагностика</h2><div class=grid>${tile('scan','По симптомам','Быстрый разбор','scan')}${tile('engine','Коды OBD-II','Расшифровка','codes')}${tile('camera','Фото панели','Значки и лампы','photo')}${tile('box','Запчасти','Поиск по авто','parts')}</div>
+ <h2>Обслуживание</h2>${row('calendar',task?task.name:'Запланировать ТО',task?when(task):'Добавить напоминание','data-go=calendar')}<a class=row href="https://max.ru/channel_AutoDocPro" target=_blank rel=noopener>${ico('chat')}<span><b>AutoDocPro в MAX</b><small>Новости, советы и разборы</small></span>${ico('right')}</a><footer id=offline></footer>`
+ else if(page==='car')garage()
+ else if(page==='calendar')calendar()
+ else if(page==='chat')chat()
+ else if(page==='parts')parts()
+ else if(page==='photo')photo()
+ else diagnosis(page==='codes')
+ if($('#offline'))$('#offline').textContent=navigator.serviceWorker?.controller?'Справочник доступен без интернета':'AutoDocPro · Версия 1.0'
+}
+
+const privateData=s=>/@|\b[A-HJ-NPR-Z0-9]{17}\b|\+?\d[\d ()-]{9,}\d|[авекмнорстух]\d{3}[авекмнорстух]{2}\d{2,3}/i.test(s)
+function garage(){
+ main.innerHTML='<h1>Мой гараж</h1><small>Выбери машину для консультаций и календаря ТО. Данные хранятся в этом браузере.</small>'+state.cars.map((c,i)=>row('car',c.name,km(c.km)+(c.id===state.id?' · Выбрано':''),'onclick="choose('+i+')"')).join('')+'<div class=stack><button class=primary onclick="editCar(false)">Добавить автомобиль</button>'+(active()?'<button class=ghost onclick="editCar(true)">Изменить авто или пробег</button><button class=plain onclick="removeCar()">Удалить выбранное авто</button>':'')+'</div>'
+}
+function choose(i){draft='';notice='';state.id=state.cars[i].id;save();render()}
+function editCar(edit){
+ const c=edit?active():null
+ dialog(edit?'Изменить авто':'Новое авто',`<form id=auto><label>Марка, модель, год и двигатель<input id=brand required maxlength=100 placeholder="Kia Rio 2019, 1.6" value="${esc(c?.name)}"></label><small>Без номера, VIN и контактов</small><label>Пробег, км<input type=number id=odo min=0 max=9999999 required inputmode=numeric value="${esc(c?.km)}"></label><button class=primary>Сохранить</button></form>`)
+ $('#auto').onsubmit=e=>{e.preventDefault();let name=$('#brand').value.trim();if(!name||privateData(name))return alert('Укажи модель без персональных данных');let v={id:c?.id||crypto.randomUUID(),name,km:+$('#odo').value};if(c)Object.assign(c,v);else state.cars.push(v);state.id=v.id;save();modal.close();render()}
+}
+function removeCar(){if(busy)return toast('Дождись ответа в чате');if(!confirm('Удалить авто, его историю и записи ТО с устройства?'))return;for(let k of ['history','tasks'])state[k]=state[k].filter(t=>t.car!==state.id);state.cars=state.cars.filter(c=>c.id!==state.id);state.id=state.cars[0]?.id||'';save();render()}
+function calendar(){
+ main.innerHTML='<h1>Обслуживание</h1>'+row('car',vehicle(),active()?km(active().km):'Сначала добавь автомобиль','data-go=car')
+ if(!active())return
+ main.innerHTML+=`<form class=panel id=service><label>Что сделать<input id=work required maxlength=60 placeholder="Например, замена масла"></label><label>Дата обслуживания<input type=date required id=day min="${today()}"></label><button class=primary>Добавить в план</button></form><small>Для уведомления сохрани событие в календаре телефона. Изменения в приложении не синхронизируются с календарём.</small>`+tasks().map((x,i)=>`<section class=panel><h3>${esc(x.name)}</h3><small>${when(x)}</small><div class=line><button class=btn onclick="ics(${i})">В календарь</button><button class=plain onclick="finish(${i})">Убрать</button></div></section>`).join('')
+ $('#service').onsubmit=e=>{e.preventDefault();let name=$('#work').value.trim();if(!name)return;state.tasks.push({id:crypto.randomUUID(),car:state.id,name,date:$('#day').value});save();render()}
+}
+function finish(i){const x=tasks()[i];if(confirm('Убрать запись из плана ТО?')){state.tasks=state.tasks.filter(t=>t.id!==x.id);save();render()}}
+function ics(i){
+ const x=tasks()[i],d=x.date.replaceAll('-',''),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
+ const title=(x.name+' · '+vehicle()).replace(/[\\;,]/g,'\\$&').replace(/[\r\n]/g,' ')
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AutoDocPro//TO//RU','BEGIN:VEVENT','UID:'+x.id+'@autodocpro','DTSTAMP:'+stamp,'DTSTART:'+d+'T100000','DTEND:'+d+'T110000','SUMMARY:'+title,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT1H','DESCRIPTION:AutoDocPro','END:VALARM','END:VEVENT','END:VCALENDAR','']
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.map(l=>l.replace(/(.{30})(?=.)/gu,'$1\r\n ')).join('\r\n')],{type:'text/calendar;charset=utf-8'}));a.download='AutoDocPro-'+d+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+const chips=arr=>'<div class=wrap>'+arr.map(v=>'<button class=btn type=button onclick="pick(this.textContent)">'+esc(v)+'</button>').join('')+'</div>'
+function pick(s){$('#sym').value=s;$('#lookup').requestSubmit()}
+function diagnosis(code){
+ main.innerHTML=`<h1>${code?'Коды OBD-II':'Разбор симптомов'}</h1><form id=lookup><label>${code?'Введи код со сканера':'Что случилось с машиной?'}<input id=sym maxlength=450 required placeholder="${code?'P0301':'Не заводится в мороз'}"></label>${chips(code?['P0300','P0171','P0420']:['Не заводится','Троит мотор','Стук на кочках'])}<button class=primary>${code?'Расшифровать':'Проверить'}</button></form><div id=result aria-live=polite></div><div class=stack><small>Предварительная оценка по справочнику. Для точного диагноза нужен осмотр.</small><button class=ghost data-go=${code?'scan':'codes'}>${code?'Поиск по симптомам':'Ввести код OBD-II'}</button></div>`
+ $('#lookup').onsubmit=e=>{e.preventDefault();let q=$('#sym').value.trim();if(!q)return;let r=code&&!decodeCodes(q).length?['Проверь формат','Пример кода — P0301.']:predict(q);$('#result').innerHTML='<section class=panel><h3 class=orange>'+esc(r[0])+'</h3><p class=text>'+esc(r[1])+'</p>'+(r[0].startsWith('Возможна опасная')?'':'<button class=ghost id=discuss>Обсудить в чате</button>')+'</section>';if($('#discuss'))$('#discuss').onclick=()=>askAbout(q)}
+}
+function askAbout(q){draft=q;go('chat')}
+function photo(){
+ main.innerHTML=`<h1>Значки на панели</h1><div class=stack><small>Фото можно открыть для сравнения на этом устройстве. Оно не отправляется в чат. Опиши значок словами.</small><label>Сфотографируй панель на стоянке или выбери снимок<input id=file type=file accept="image/*"></label><img hidden id=pic alt="Снимок панели"><label>Как выглядит значок?<input id=sign placeholder="Например, жёлтый двигатель" maxlength=200></label><select id=mode aria-label="Поведение лампы"><option>Горит постоянно</option><option>Мигает</option><option>Погас после запуска</option></select><button class=primary id=signAsk>Подготовить вопрос в чат</button></div>`
+ $('#file').onchange=()=>{let f=$('#file').files[0],img=$('#pic');if(img.src)URL.revokeObjectURL(img.src);img.hidden=!f;if(f){img.src=URL.createObjectURL(f);img.onload=()=>URL.revokeObjectURL(img.src);img.onerror=()=>{img.hidden=true;toast('Не удалось открыть снимок')}}}
+ $('#signAsk').onclick=()=>{let s=$('#sign').value.trim();if(!s)return $('#sign').focus();askAbout('На панели '+s+'. '+$('#mode').value+'. Что значит этот индикатор?')}
+}
+function parts(){
+ main.innerHTML=`<h1>Поиск запчастей</h1><form id=search><label>Название или артикул<input required maxlength=90 id=part placeholder="Салонный фильтр"></label><label>Автомобиль<input id=fit maxlength=100 value="${esc(active()?.name)}"></label><button class=primary>Найти предложения</button></form><div id=shops></div><div class=stack><small>Поиск и оформление заказа на сайте продавца. Сверь артикул и совместимость до покупки.</small></div>`
+ $('#search').oninput=()=>$('#shops').replaceChildren()
+ $('#search').onsubmit=e=>{e.preventDefault();let s=[$('#part').value,$('#fit').value].join(' ').trim();if(privateData(s)&&!/^\d+$/.test(s))return toast('Убери личные данные');let q=encodeURIComponent(s);$('#shops').innerHTML=[['Ozon','https://www.ozon.ru/search/?text='],['Яндекс Маркет','https://market.yandex.ru/search?text=']].map(([name,url])=>'<a class=row target=_blank rel="noopener noreferrer" href="'+url+q+'">'+ico('box')+'<span>'+name+'</span>'+ico('arrow')+'</a>').join('')}
+}
+
+let draftCar=''
+function chat(){
+ let list=state.history.filter(x=>x.car===state.id)
+ main.innerHTML=`<h1>Автоконсультант</h1>${row('car',vehicle(),active()?'Изменить выбор':'Можно спросить без машины','data-go=car')}
+ <div class=stack id=thread>${list.map(x=>'<div class="text bubble mine">'+esc(x.q)+'</div><div class="text bubble">'+esc(x.answer)+'</div>').join('')}</div>
+ <form class=panel id=chatForm><label>Вопрос об автомобиле<textarea required id=q maxlength=850 placeholder="Опиши проблему или задай вопрос" ${busy?'disabled':''}>${esc(busy&&draftCar!==state.id?'':draft)}</textarea></label>
+ <small class=note>Не указывай телефон, госномер и VIN. После отправки вопрос, выбранное авто и предыдущая пара сообщений обрабатываются AutoDocPro и Cloud.ru. ИИ может ошибаться.</small>
+ <label class=line><input type=checkbox id=remember ${state.keep?'checked':''}><span>Сохранять диалоги на этом устройстве</span></label>
+ <button class=primary id=send ${busy?'disabled':''}>${busy?'Готовлю ответ…':'Отправить вопрос'}</button><div role=status class=text id=progress>${esc(notice)}</div></form>
+ <button class=ghost data-go=scan>Проверить без интернета</button>${list.length?'<button class=plain id=clear>Очистить диалог</button>':''}`
+ $('#remember').onchange=()=>{state.keep=$('#remember').checked;save()}
+ if($('#clear'))$('#clear').onclick=()=>{if(!busy&&confirm('Удалить сообщения выбранного диалога?')){state.history=state.history.filter(x=>x.car!==state.id);save();chat()}}
+ $('#chatForm').onsubmit=async e=>{
+ e.preventDefault();if(busy)return
+ let q=$('#q').value.trim(),id=state.id,v=active()?.name||'',prev=list.at(-1)
+ if(!q)return
+ if(privateData(q+' '+v))return $('#progress').textContent='Удали личные данные из вопроса и названия машины.'
+ let quick=predict(q)
+ if(quick[0].startsWith('Возможна опасная'))return $('#progress').textContent=quick[1]
+ if(!navigator.onLine)return $('#progress').textContent='Нет соединения. Попробуй быстрый разбор ниже.'
+ let payload='Авто — '+v+'\n'+(prev?'Предыдущий вопрос — '+prev.q+'\nОтвет — '+prev.answer.slice(0,1800)+'\n':'')+'Вопрос — '+q
+ busy=true;draft=q;draftCar=id;notice='Первый запуск может занять до двух с половиной минут.';chat()
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),145000)
+ try{
+ const r=await requestConsultation(JSON.stringify({question:payload}),ctrl.signal,()=>{notice='Повторяю подключение…';if($('#progress'))$('#progress').textContent=notice})
+ if(r.status===429){notice='Лимит запросов. Повтори через минуту.';return}
+ if(r.status===400){notice='Проверь текст вопроса и данные машины.';return}
+ if(!r.ok)throw Error()
+ let {answer}=await r.json();if(typeof answer!=='string'||!answer.trim())throw Error()
+ if(!id||state.cars.some(c=>c.id===id)){state.history.push({q,answer,car:id});state.history=state.history.slice(-50);save()}
+ notice='';draft=''
+ }catch{notice='Чат временно недоступен. Вопрос сохранён в поле. Попробуй справочник или повтори позже.'}
+ finally{clearTimeout(timer);busy=false;if(page==='chat'){chat();($('#thread').lastElementChild&&!notice?$('#thread').lastElementChild:$('#progress')).scrollIntoView({block:'center'})}else toast(notice||'Ответ готов в чате')}
+ }
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e})
+$('#install').innerHTML=ico('download')+'Установить'
+$('#install').onclick=async()=>{
+ if(deferred){const event=deferred;deferred=null;await event.prompt();return}
+ dialog('Установить AutoDocPro','<b>iPhone · Safari</b><p>Открой страницу в Safari. Нажми «Поделиться», выбери «На экран Домой» и нажми «Добавить».</p><b>Android · Chrome</b><p>Открой меню ⋮ и выбери «Установить приложение» или «Добавить на главный экран».</p><small>Если ссылка открылась внутри MAX, скопируй её в браузер. После установки открой приложение с иконки при включённом интернете.</small><button class=ghost id=copy>Скопировать ссылку</button>')
+ $('#copy').onclick=async()=>{let link=new URL('./',location.href).href;try{await navigator.clipboard.writeText(link);$('#copy').textContent='Ссылка скопирована'}catch{$('#copy').textContent=link}}
+}
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#install').hidden=true
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>toast('Не удалось включить автономный режим'))
+window.onhashchange()
+</script></body></html>
