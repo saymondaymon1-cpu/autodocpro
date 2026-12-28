@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="CDst3FyrO0nyAUXhsNuxkPC0ysD1EO1m-EF-UHyLHnw" />
+<!DOCTYPE html><html lang="ru"><head><link rel="preconnect" href="https://autodocpro-chat.onrender.com" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="CDst3FyrO0nyAUXhsNuxkPC0ysD1EO1m-EF-UHyLHnw" />
 <meta name="yandex-verification" content="f690094c5fd0c760" />
 <link rel="canonical" href="https://saymondaymon1-cpu.github.io/autodocpro/">
 <title>Диагностика автомобиля по симптомам и кодам OBD-II — AutoDocPro</title><meta name="description" content="Разберите симптомы неисправности, код ошибки OBD-II или значок на приборной панели. Выберите марку и модель, опишите проблему и задайте вопрос без регистрации."><meta property="og:title" content="Диагностика автомобиля по симптомам и кодам OBD-II — AutoDocPro"><meta property="og:description" content="Разберите симптомы неисправности, код ошибки OBD-II или значок на приборной панели. Выберите марку и модель, опишите проблему и задайте вопрос без регистрации."><meta property="og:url" content="https://saymondaymon1-cpu.github.io/autodocpro/"><meta property="og:type" content="website"><meta property="og:site_name" content="AutoDocPro"><meta name="theme-color" content="#10151e">
@@ -264,6 +264,21 @@ el('dsubmit').onclick=()=>{
  if(!insertQuestion('На приборной панели — '+x.value.trim()+'. '+el('dwhen').value+'. '+el('dblink').value+'. Что это значит?'))return
  el('chat').scrollIntoView();question.focus()
 }
+async function requestConsultation(body,signal,showRetry){
+ for(let attempt=0;attempt<2;attempt++){
+  try{
+   const r=await fetch('https://autodocpro-chat.onrender.com/ask',{
+    method:'POST',headers:{'Content-Type':'application/json'},signal,body
+   })
+   if(attempt || ![502,503,504].includes(r.status) || r.headers.get('Retry-After'))return r
+  }catch(error){
+   if(attempt || signal.aborted || error.name!=='TypeError')throw error
+  }
+  showRetry()
+  await new Promise(resolve=>setTimeout(resolve,2500))
+  if(signal.aborted)throw Error()
+ }
+}
 send.onclick=async()=>{
  if(busy)return
  const q=question.value.trim()||(!last?el('sym').value.trim():''),v=car.value.trim()
@@ -272,10 +287,15 @@ send.onclick=async()=>{
  if(quick[0].startsWith('Возможна опасная')){progress.textContent=quick[1];return}
  if(/\+?\d[\d ()-]{9,}\d|@|\b[A-HJ-NPR-Z0-9]{17}\b/i.test(q+' '+v)){progress.textContent='Удали телефон, почту и VIN.';return}
  busy=send.disabled=question.disabled=el('clear').disabled=true
- send.classList.add('waiting');send.textContent='Ищу ответ…';progress.textContent='Готовлю ответ. Первый запуск может занять около минуты.'
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),115000)
+ send.classList.add('waiting');send.textContent='Ищу ответ…';progress.textContent='Готовлю ответ… При первом запуске это может занять до двух с половиной минут.'
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),145000)
+ const slow=setTimeout(()=>{progress.textContent='Сервер ещё готовит ответ. Оставь страницу открытой. Повторно нажимать кнопку не нужно.'},15000)
  try{
- question.value=q;const r=await fetch('https://autodocpro-chat.onrender.com/ask',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({question:'Авто — '+v.slice(0,180)+'\\n'+(v===vehicle?last:'')+'Вопрос — '+q})})
+ question.value=q
+ const r=await requestConsultation(JSON.stringify({question:'Авто — '+v.slice(0,180)+'\\n'+(v===vehicle?last:'')+'Вопрос — '+q}),ctrl.signal,()=>{
+  clearTimeout(slow)
+  progress.textContent='Соединение прервалось. Повторяю запрос один раз…'
+ })
  if(r.status===429){progress.textContent='Онлайн-чат временно занят. Повтори попытку через минуту.\n\nБыстрый разбор по справочнику\n'+quick.slice(0,2).join('\n');return}
  if(!r.ok)throw Error()
  const {answer}=await r.json();if(typeof answer!=='string'||!answer.trim())throw Error()
@@ -284,7 +304,7 @@ send.onclick=async()=>{
  saveAnswer(q,answer);generated='';question.value=progress.textContent='';question.placeholder='Что ещё уточнить?';el('clear').hidden=false
  thread.lastChild.scrollIntoView({block:'start'})
  }catch{progress.textContent='Чат не ответил. Вопрос остался в поле.\n\nБыстрый разбор по справочнику\n'+quick.slice(0,2).join('\n')}
- finally{send.classList.remove("waiting");send.textContent="Отправить вопрос ИИ";clearTimeout(timer);busy=send.disabled=question.disabled=el('clear').disabled=false}
+ finally{send.classList.remove("waiting");send.textContent="Отправить вопрос ИИ";clearTimeout(slow);clearTimeout(timer);busy=send.disabled=question.disabled=el('clear').disabled=false}
 }
 
 
