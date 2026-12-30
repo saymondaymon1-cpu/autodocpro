@@ -2,57 +2,162 @@
 <link rel=manifest href=manifest.webmanifest><meta name=apple-mobile-web-app-capable content=yes><title>Вход в AutoDocPro</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0f16;color:#f5f7fb;font:16px/1.45 system-ui;min-height:100svh;display:grid;place-items:center;padding:18px}main{width:min(100%,416px);background:#151c27;border:1px solid #2e3746;border-radius:26px;overflow:hidden;box-shadow:0 25px 70px #0005}header{padding:24px;background:linear-gradient(90deg,#121926fc,#12192666),url('../autodocpro-hero.png') center 46%/cover;font-size:21px;font-weight:800;min-height:115px}i{color:#ff994c;letter-spacing:-1px;margin-right:6px}section{padding:22px}h1{font-size:26px;letter-spacing:-.7px;line-height:1.15;margin:0}p{color:#bfcbd9;font-size:15px;margin:12px 0 18px}button,input{width:100%;border-radius:13px;font:inherit;padding:13px;border:1px solid #435069;background:#222d3e;color:white;margin-top:9px}button{font-weight:650;cursor:pointer}button:disabled{opacity:.5}.hot{background:#ff994c;color:#161719;border-color:transparent}input{background:#0d141e;font:16px monospace}small{display:block;color:#aab8ca;margin-top:14px}#msg{color:#ffc988;font-size:14px;margin-top:12px}#msg:empty{margin:0}#newcode{display:block;overflow-wrap:anywhere;user-select:all;padding:14px;background:#0d141e;border-radius:10px;font:16px/1.6 monospace}summary{cursor:pointer;color:#aaccff;padding:16px 0 2px}details p{font-size:14px;margin-bottom:0}button:focus-visible,input:focus-visible{outline:2px solid #ffae67;outline-offset:2px}
-</style></head><body><main><header><i>///</i> AutoDocPro</header><section>
-<div id="start"><h1>Вход в AutoDocPro</h1><p>Диагностика, консультации и подбор запчастей в одном месте.</p>
-<button class="hot" id="register">Зарегистрироваться бесплатно</button>
-<button id="signin">Войти по личному коду</button>
-<small>Регистрация без телефона и почты. Для повторного входа понадобится личный код.</small>
-<details><summary>Я подписан на канал в MAX</summary><p id="maxinfo">Автоматическая проверка подписки пока недоступна. Зарегистрируйтесь бесплатно, чтобы открыть сайт.</p><button hidden id="maxin">Проверить подписку</button></details></div>
-<div hidden id="created"><h1>Сохраните личный код</h1><p>Это ваш ключ для входа с любого устройства. Не передавайте его другим. Восстановить потерянный код нельзя.</p><code id="newcode"></code><button id="copycode">Скопировать код</button><button class="hot" id="proceed">Код сохранён · Открыть сайт</button></div>
-<form hidden id="enter"><h1>С возвращением</h1><p>Вставьте код, который получили при регистрации.</p><label>Личный код<input id="pass" type="password" maxlength="64" required autocomplete="current-password"></label><button class="hot">Войти</button><button type="button" id="back">Назад</button></form>
-<div id="msg" role="status" aria-live="polite"></div><noscript>Включите JavaScript для входа.</noscript>
+main{width:min(100%,460px)}section{padding:22px}header{min-height:110px;display:flex;align-items:end}button{min-height:48px}textarea{display:block;width:100%;margin:12px 0 0;padding:14px;border:1px solid #536278;border-radius:14px;background:#0d141e;color:white;font:16px/1.4 system-ui;resize:vertical}label{display:block;font-size:15px;margin-top:12px}input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#ff994c;margin:0 6px 0 0}#showpass{font-size:14px;width:auto;min-height:34px;padding:6px 10px;background:transparent;color:#bad7ff}#reply{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}#reply:not(:empty){border-left:3px solid #ff994c;padding:0 12px;margin:12px 0}a{display:block;color:#bcd8ff;text-align:center;padding:12px 0}a.max{background:linear-gradient(110deg,#2655cd,#6442d7);color:white;border-radius:13px;font-weight:650;text-decoration:none;margin:12px 0}button.plain{background:none;border:none;color:#bcd8ff;padding:6px;min-height:35px}button[hidden],div[hidden],[hidden]{display:none!important}.hint{font-size:14px;color:#b8c5d6}h2{font-size:19px;margin:22px 0 6px}#msg{white-space:pre-line}#waiting{padding:8px 0}summary{font-size:15px}
+</style></head><body><main><header><i>///</i>AutoDocPro</header><section>
+<div id="waiting">Открываем AutoDocPro…</div>
+<div hidden id="start">
+<h1>Что случилось с машиной?</h1>
+<p>Опишите симптом или введите код ошибки. Первый вопрос можно задать без регистрации.</p>
+<form id="trial"><textarea id="problem" maxlength="700" required aria-label="Вопрос об автомобиле" placeholder="Например, Kia Rio 2018, на холодную троит мотор" rows="3"></textarea>
+<small>Вопрос получит онлайн-консультант. Не указывайте VIN, госномер и контакты.</small>
+<button class="hot" id="ask">Получить бесплатный разбор</button></form>
+<div id="reply" aria-live="polite"></div>
+<div id="more" hidden><p>Чтобы задать следующий вопрос, войдите или создайте профиль.</p></div>
+<button id="register">Зарегистрироваться бесплатно</button>
+<button class="plain" id="signin">Уже есть профиль? Войти</button>
+<details><summary>Что доступно после входа?</summary><p>Консультации, разбор кодов ошибок, подбор деталей для 113 марок, избранное и история вопросов. На сайте можно сохранить свой автомобиль.</p></details>
+<a href="https://max.ru/channel_AutoDocPro" target="_blank" rel="noopener noreferrer">Канал AutoDocPro в MAX ↗</a>
+<button id="maxin" hidden>Войти как подписчик MAX</button>
+</div>
+<div hidden id="access">
+<h1 id="heading">Создать профиль</h1>
+<p class="hint" id="desc"></p>
+<form id="credentials">
+<label id="userlabel">Логин<input id="nickname" autocomplete="username" minlength="3" maxlength="32" placeholder="Например, alex77" autocapitalize="none" spellcheck="false" required></label>
+<label><span id="pwlabel">Пароль</span><input id="pass" type="password" maxlength="128" required autocomplete="new-password"></label>
+<button id="showpass" type="button">Показать пароль</button>
+<label><input type="checkbox" id="stay">Запомнить вход на 30 дней</label>
+<small>Включайте только на личном устройстве.</small>
+<button class="hot" id="submitLogin">Создать профиль</button></form>
+<button class="plain" id="recover">У меня есть резервный ключ или старый код</button>
+<button class="plain" id="back">Назад</button></div>
+<div hidden id="invite"><h1>Профиль готов</h1>
+<p>Подпишитесь на AutoDocPro в MAX. Каждый день разбираем реальные поломки и отвечаем на вопросы водителей.</p>
+<a class="max" id="goMax" href="https://max.ru/channel_AutoDocPro" target="_blank" rel="noopener noreferrer">Подписаться в MAX ↗</a>
+<small>В канале нажмите «Подписаться», затем вернитесь сюда. Если уже подписаны, просто откройте сайт.</small>
+<button id="proceed" class="hot">Открыть AutoDocPro</button>
+<h2>Доступ на другом устройстве</h2><small>Без резервного ключа профиль доступен только в этом браузере. Сохраните ключ отдельно на случай смены устройства, очистки браузера или потери пароля. Не передавайте его другим.</small>
+<button id="download" type="button">Скачать резервный ключ</button>
+</div>
+<div hidden id="restore"><h1>Доступ восстановлен</h1><p>Войдите сейчас или задайте новый локальный логин и пароль для этого устройства.</p><button id="bind">Настроить логин и пароль</button><button class="hot" id="direct">Войти на сайт</button></div>
+<div id="msg" role="status" aria-live="polite"></div><noscript>Для входа нужен JavaScript.</noscript>
 </section></main>
 <script>
 (()=>{
 const page=6,$=i=>document.getElementById(i),msg=$('msg'),raw=new URLSearchParams(location.hash.slice(1)).get('WebAppData')
-if(raw){history.replaceState(null,'',location.pathname);$('maxin').hidden=false;$('maxinfo').textContent='Подтвердите подписку через MAX для входа.'}
-const stage=id=>{for(const n of ['start','enter','created'])$(n).hidden=n!==id;msg.textContent=''}
-let busy=false
+const host='https://autodocpro-chat.onrender.com',ls=localStorage,ss=sessionStorage
+if(raw){history.replaceState(null,'',location.pathname);$('maxin').hidden=false}
+const stage=id=>{for(const n of ['start','access','invite','restore','waiting'])$(n).hidden=n!==id;msg.textContent='';window.scrollTo(0,0)}
+let busy=false,mode='',recovery='',restored=null
 function task(fn){return async e=>{
  e?.preventDefault();if(busy)return;busy=true
  const buttons=[...document.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true)
- msg.textContent='Соединяемся с AutoDocPro… При первом запуске это может занять до минуты.'
- try{sessionStorage.setItem('adp.test','1');sessionStorage.removeItem('adp.test');await fn()}
- catch(err){msg.textContent=err.name==='SecurityError'?'Разрешите хранение данных сайта для входа.':err.reason||'Не удалось связаться с сервером. Попробуйте ещё раз.'}
+ msg.textContent='Соединяемся с AutoDocPro… Первый запуск может занять минуту.'
+ try{await fn()}
+ catch(err){if(!$('waiting').hidden)stage('start');msg.textContent=['QuotaExceededError','SecurityError'].includes(err.name)?'Разрешите хранение данных сайта.':err.reason||'Не удалось получить ответ. Повторите попытку.'}
  finally{busy=false;buttons.forEach(b=>b.disabled=false)}
 }}
-async function api(op,args={}){
+const fail=reason=>{throw {reason}}
+function clear(){ss.removeItem('adp.sid');ss.removeItem('adp.uid');ss.removeItem('adp.name');ls.removeItem('adp.stay')}
+async function api(op,args={},token=''){
  const headers={'Content-Type':'application/json'}
- if(op==='page')headers.Authorization='Bearer '+sessionStorage.getItem('adp.sid')
- const r=await fetch('https://autodocpro-chat.onrender.com/access',{method:'POST',headers,body:JSON.stringify({op,...args}),cache:'no-store',signal:AbortSignal.timeout(90000)})
+ if(token)headers.Authorization='Bearer '+token
+ const r=await fetch(host+(op==='ask'?'/ask':'/access'),{method:'POST',headers,body:JSON.stringify(op==='ask'?args:{op,...args}),cache:'no-store',signal:AbortSignal.timeout(145000)})
  if(!r.ok){
- if(op==='page'&&r.status===401){sessionStorage.removeItem('adp.sid');stage('start')}
- throw {reason:r.status===429?'Слишком много попыток. Подождите минуту.':r.status===409?'Проверка MAX пока недоступна. Войдите по личному коду.':r.status===401?(op==='page'?'Срок входа истёк. Войдите снова.':op==='max'?'Подписка не подтверждена.':'Код не подошёл. Скопируйте его целиком.'):'Ошибка сервера. Повторите попытку.'}
+ if(op==='page'&&r.status===401){clear();stage('start')}
+ if(r.status===403&&['ask','guest'].includes(op)){used();fail('Первый разбор уже получен. Войдите для продолжения.')}
+ fail(r.status===429?'Слишком много попыток. Подождите минуту.':r.status===409?'Проверка MAX пока недоступна. Войдите по логину.':r.status===401?(op==='page'?'Срок входа истёк. Войдите снова.':op==='max'?'Подписка не подтверждена.':'Ключ не подошёл. Проверьте его целиком.'):'Сервис временно недоступен. Повторите попытку.')
  }
  return r.json()
 }
+function used(){ls.setItem('adp.tried','yes');$('trial').hidden=true;$('more').hidden=false;$('register').className='hot';$('start').querySelector('h1').textContent='Продолжить разбор';$('start').querySelector('p').hidden=true}
+$('trial').onsubmit=task(async()=>{
+ const q=$('problem').value.trim()
+ if(q.length<3)fail('Опишите, что произошло с машиной.')
+ if(/@|\b[A-HJ-NPR-Z0-9]{17}\b|(?:\+7|8)[ ()-]*(?:\d[ ()-]*){10}/i.test(q))fail('Уберите VIN и контактные данные.')
+ let device=ls.getItem('adp.visitor')
+ if(!device){device=crypto.randomUUID().replaceAll('-','');ls.setItem('adp.visitor',device)}
+ const {sid}=await api('guest',{device})
+ const {answer}=await api('ask',{question:'Вопрос — '+q},sid)
+ if(!answer?.trim())fail('Ответ не получен. Попробуйте ещё раз.')
+ $('reply').textContent=q+'\n\n'+answer;used();msg.textContent=''
+})
 async function load(){
- const {html}=await api('page',{page})
+ const {html}=await api('page',{page},ss.getItem('adp.sid'))
  if(!html)throw Error()
+ recovery='';$('pass').value=''
  document.open();document.write(html);document.close()
  if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView())
 }
-async function auth(code){
- const {sid,uid}=await api(code?'login':'max',code?{code}:{raw})
- sessionStorage.setItem('adp.sid',sid);sessionStorage.setItem('adp.uid',uid);await load()
+function session(result,username,stay){
+ clear();ss.setItem('adp.sid',result.sid);ss.setItem('adp.uid',result.uid)
+ if(username)ss.setItem('adp.name',username)
+ if(stay)ls.setItem('adp.stay',JSON.stringify({...result,username}))
 }
-$('register').onclick=task(async()=>{const {code}=await api('register');$('newcode').textContent=code;stage('created')})
-$('signin').onclick=()=>{stage('enter');$('pass').focus()}
-$('back').onclick=()=>stage('start')
-$('enter').onsubmit=task(()=>auth($('pass').value.trim()||' '))
-$('proceed').onclick=task(()=>auth($('newcode').textContent))
-$('copycode').onclick=async()=>{try{await navigator.clipboard.writeText($('newcode').textContent);msg.textContent='Код скопирован. Сохраните его в надёжном месте.'}catch{msg.textContent='Выделите и скопируйте код вручную.'}}
-$('maxin').onclick=task(()=>auth(null))
-if(sessionStorage.getItem('adp.sid'))task(load)()
+const enc=new TextEncoder()
+async function vault(pass,salt){
+ const key=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},key,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function seal(code,pass){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12))
+ const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},await vault(pass,salt),enc.encode(code))
+ return JSON.stringify([[...salt],[...iv],[...new Uint8Array(bytes)]])
+}
+async function unlock(data,pass){
+ try{
+ const [salt,iv,cipher]=JSON.parse(data).map(a=>new Uint8Array(a))
+ return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},await vault(pass,salt),cipher))
+ }catch{fail('Пароль не подошёл. Проверьте его или используйте резервный ключ.')}
+}
+function form(next){
+ mode=next;stage('access')
+ const reg=mode==='new'||mode==='bind',key=next==='code'
+ $('heading').textContent=$('submitLogin').textContent=reg?(mode==='bind'?'Сохранить профиль':'Создать профиль'):key?'Войти по ключу':'Войти'
+ $('desc').textContent=key?'Вставьте резервный ключ из файла или личный код из прежней версии сайта.':reg?'Логин и пароль действуют в этом браузере. Для другого устройства сохраните резервный ключ после регистрации.':'Используйте логин этого браузера. На новом устройстве войдите по резервному ключу.'
+ $('userlabel').hidden=key;$('nickname').disabled=key
+ $('pass').value='';$('pass').type='password';$('pass').minLength=reg?8:1;$('pass').placeholder=reg?'От 8 символов':''
+ $('pwlabel').textContent=key?'Резервный ключ':'Пароль'
+ $('pass').autocomplete=key?'off':reg?'new-password':'current-password'
+ $('showpass').textContent='Показать';$('recover').hidden=key||mode==='bind'
+}
+$('showpass').onclick=()=>{const p=$('pass');p.type=p.type==='password'?'text':'password';$('showpass').textContent=p.type==='text'?'Скрыть':'Показать'}
+$('register').onclick=()=>form('new')
+$('signin').onclick=()=>form('login')
+$('recover').onclick=()=>form('code')
+$('back').onclick=()=>{$('pass').value='';stage(mode==='bind'?'restore':'start')}
+$('credentials').onsubmit=task(async()=>{
+ const pass=$('pass').value,username=$('nickname').value.trim(),stay=$('stay').checked
+ if(mode==='code'){
+ recovery=pass.trim();restored=await api('login',{code:recovery,remember:stay})
+ $('pass').value='';stage('restore');return
+ }
+ if(!/^[a-zа-яё0-9._-]{3,32}$/i.test(username))fail('Логин — от 3 до 32 букв, цифр, точек, дефисов или подчёркиваний.')
+ const key='adp.vault.'+username.toLowerCase(),data=ls.getItem(key)
+ if(mode==='login'){
+ if(!data)fail('В этом браузере нет такого профиля. Используйте резервный ключ или зарегистрируйтесь.')
+ const code=await unlock(data,pass)
+ session(await api('login',{code,remember:stay}),username,stay);await load();return
+ }
+ if(pass.trim().length<8)fail('Введите не менее 8 символов.')
+ if(data&&mode!=='bind')fail('Логин уже занят в этом браузере. Нажмите «Войти».')
+ if(data&&mode==='bind'&&ls.getItem(key+'.id')!==restored.uid)fail('Этот логин занят другим профилем. Выберите другой.')
+ if(mode==='new')recovery=(await api('register')).code
+ const result=await api('login',{code:recovery,remember:stay})
+ ls.setItem(key,await seal(recovery,pass));ls.setItem(key+'.id',result.uid)
+ session(result,username,stay);$('pass').value='';stage('invite')
+})
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([recovery],{type:'text/plain'}));a.download='AutoDocPro-key.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('bind').onclick=()=>form('bind')
+$('direct').onclick=task(()=>{session(restored,'',$('stay').checked);return load()})
+$('proceed').onclick=task(load)
+$('maxin').onclick=task(async()=>{session(await api('max',{raw}),'',false);await load()})
+task(async()=>{
+ if(ls.getItem('adp.tried'))used()
+ if(!ss.getItem('adp.sid')&&ls.getItem('adp.stay')){
+ const old=JSON.parse(ls.getItem('adp.stay'));if(old.sid?.split('.')[2]>Date.now())session(old,old.username,true);else clear()
+ }
+ if(ss.getItem('adp.sid'))await load();else stage('start')
+})()
 })()
 </script></body></html>
