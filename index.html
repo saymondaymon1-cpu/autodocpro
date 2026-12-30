@@ -21,9 +21,37 @@
 </style>
 <section id="adc" hidden aria-label="Статистика сайта"><b>Разрешить аналитику?</b><br>Яндекс Метрика использует cookie и получает данные о посещении, браузере и нажатиях на основные кнопки. Вебвизор отключён. Вопросы и фото в Метрику не отправляем. Выбор можно изменить внизу страницы. <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noreferrer">Политика Яндекса</a><div><button type="button" id="adno">Отказаться</button><button type="button" id="adyes">Разрешить</button></div></section>
 
-<article><div class="intro"><div class="hero"><small>ПОМОЩНИК ВОДИТЕЛЯ</small><h1>Что случилось<br>с машиной?</h1></div><nav aria-label="Быстрые действия"><button data-jump="chat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z M8 10h8"/></svg>Спросить ИИ</button><button data-jump="cluster"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Фото панели</button><button data-jump="form"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6 M6 10h2l2-3 2 6 1-3h1"/></svg>Найти причину</button><a href="https://max.ru/channel_AutoDocPro/AaJ966hnBCw" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l1-5A9 9 0 1 1 9 20z M9 12h6 M12 9v6"/></svg>Вопрос в MAX</a></nav><details id="parts"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h3l3 12h11l3-9H6M11 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M19 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><span>Подбор запчастей<small>По автомобилю, названию или артикулу</small></span></summary>
-<section id="fit" aria-label="Каталог фильтров">
-<div class="fit-tabs"><button type="button" id="fitMode" aria-pressed="true">По автомобилю</button><button type="button" id="freeMode" aria-pressed="false">По артикулу</button></div>
+<article><div class="intro"><div class="hero"><small>ПОМОЩНИК ВОДИТЕЛЯ</small><h1>Что случилось<br>с машиной?</h1></div><nav aria-label="Быстрые действия"><button data-jump="chat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z M8 10h8"/></svg>Спросить ИИ</button><button data-jump="cluster"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Фото панели</button><button data-jump="form"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6 M6 10h2l2-3 2 6 1-3h1"/></svg>Найти причину</button><a href="https://max.ru/channel_AutoDocPro/AaJ966hnBCw" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l1-5A9 9 0 1 1 9 20z M9 12h6 M12 9v6"/></svg>Вопрос в MAX</a></nav><details id="parts"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h3l3 12h11l3-9H6M11 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M19 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><span>Каталоги и подбор запчастей<small>По марке, узлу или артикулу</small></span></summary>
+<section id="fit" aria-label="Каталоги запчастей">
+<div class="fit-tabs">
+<button type="button" id="dirMode" aria-pressed="true">Каталоги</button>
+<button type="button" id="fitMode" aria-pressed="false">Фильтры</button>
+<button type="button" id="freeMode" aria-pressed="false">Артикул</button>
+</div>
+<div id="directory">
+<div class="dir-title"><strong>Каталоги по маркам</strong><small id="dirCount"></small></div>
+<label for="dirFind">Найти марку</label>
+<input type="search" id="dirFind" placeholder="Например, Тойота или BMW" maxlength="40" autocomplete="off">
+<div id="dirQuick"></div>
+<label>Марка<select id="dirBrand"></select></label>
+<div id="dirDest" aria-live="polite"></div>
+<div class="dir-tools">
+<a href="https://partsouq.com/ru/catalog/genuine" target="_blank" rel="noopener noreferrer">VIN / Frame в PartSouq</a>
+<a href="https://www.exist.ru/Catalog/Links/Original" target="_blank" rel="noopener noreferrer">Каталоги Exist</a>
+</div>
+<p>Схемы и номера открываются на сайтах поставщиков. Уточните там модель и комплектацию. Часть данных может требовать входа или оплаты.</p>
+<div class="dir-title"><strong>Поиск по узлам</strong></div>
+<div class="fit-pair">
+<label>Модель<input list="dirList" id="dirModel" autocomplete="off" placeholder="Введите" maxlength="34"></label>
+<label>Год<select id="dirYear"></select></label>
+</div>
+<datalist id="dirList"></datalist>
+<label>Модификация<input id="dirTrim" autocomplete="off" maxlength="30" placeholder="Например, 1.6 G4FG, АКПП"></label>
+<div id="dirGroups"></div>
+<label>Деталь<select id="dirPart"></select></label>
+<p id="dirHint" role="status"></p>
+<button class="fit-pick" id="dirGo" type="button">Найти в магазинах →</button>
+</div>
 <div id="fitBody">
 <div class="fit-pair"><label>Марка<select id="fitBrand"></select></label><label>Модель<select id="fitModel"></select></label></div>
 <div class="fit-pair"><label>Год выпуска<select id="fitYear"></select></label><label>Месяц<select id="fitMonth"></select></label></div>
@@ -78,6 +106,27 @@
 #fit :focus-visible{outline:3px solid #ffba8a;outline-offset:2px}
 #partsForm{padding-top:0}
 @media(max-width:365px){#fit .fit-tabs button{font-size:12px}#fit .fit-actions{flex-wrap:wrap}}
+#fit .fit-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#fit .fit-tabs button{padding:4px 1px}
+#directory .dir-title{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:16px 0 12px;color:white;font-size:17px}
+#directory .dir-title small{white-space:nowrap;margin:0}
+#directory input{box-sizing:border-box;display:block;width:100%;margin:5px 0 0;border:1px solid #485362;border-radius:10px;background:#10151d;color:white;font:16px system-ui;padding:10px;min-height:45px}
+#directory #dirQuick{display:flex;overflow-x:auto;gap:6px;margin:9px 0 12px;padding:2px}
+#dirQuick button,#dirGroups button{background:#222e3e;border:1px solid #3b4859;font-size:13px;color:#e4eaf3}
+#fit #dirQuick button{flex:0 0 auto;width:auto;padding:6px 11px;min-height:38px}
+#directory .dir-tools{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+#directory a{display:block;color:#ffc398;text-decoration:underline;text-underline-offset:3px;font:500 13px/1.45 system-ui;overflow-wrap:anywhere}
+#dirDest a{border-radius:11px;padding:11px;margin:9px 0 0;background:#262f3c;text-decoration:none;font-size:15px;font-weight:650;color:white}
+#dirDest a:first-child{background:#ffab6d;color:#231b13}
+#dirDest a:hover{filter:brightness(1.12)}
+#dirGroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:13px 0}
+#fit #dirGroups button{text-align:left;padding:7px 9px}
+#directory p{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#directory #dirHint{color:#ffcb9f}
+#directory .dir-title:nth-of-type(n+4){border-top:1px solid #394456;padding-top:16px}
+#directory a::after{content:'';display:inline-block;height:.42em;width:.42em;border-top:1.5px solid;border-right:1.5px solid;transform:translateY(-.18em);margin-left:.5em}
+#directory #dirDest a::after{float:right;margin:5px 3px 0 8px;transform:rotate(45deg)}
+#directory .dir-title strong{font:700 16px system-ui;letter-spacing:0}
 #parts{margin:0 0 18px;background:#191f29;border:1px solid #965a32;border-radius:17px;scroll-margin:12px}
 #parts summary{margin:0;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:750;line-height:1.3;background:linear-gradient(110deg,#402818,#191f29);padding:15px;color:white;border-radius:17px}
 #parts summary::-webkit-details-marker{display:none}
@@ -623,6 +672,7 @@ function act(text,fn,cls=''){
  const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=text;b.onclick=fn;return b;
 }
 function mode(byCar){
+ id('directory').hidden=true;id('dirMode').setAttribute('aria-pressed','false');
  id('fitMode').setAttribute('aria-pressed',String(byCar));
  id('freeMode').setAttribute('aria-pressed',String(!byCar));
  id('fitBody').hidden=!byCar;form.hidden=byCar;
@@ -662,6 +712,83 @@ function useGarage(){
 }
 panel.addEventListener('toggle',()=>{if(panel.open&&!make.value&&id('brand').value)useGarage()});
 useGarage();mode(true);
+const directoryData={"Audi": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/audi/"]], "BMW": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/bmw/"]], "Chevrolet": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/chevrolet/"]], "Citroen": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/citroen/"]], "Fiat": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/fiat/"]], "Ford": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/ford/"]], "GMC": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/gmc/"]], "Mercedes-Benz": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/mercedes/"]], "Nissan": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/nissan/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Nissan"]], "Opel": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/opel/"]], "Peugeot": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/peugeot/"]], "Porsche": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/porsche/"]], "Renault": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/renault/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Renault"]], "Seat": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/seat/"]], "Skoda": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/skoda/"]], "Toyota": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/toyota/"], ["PartSouq", "https://partsouq.com/catalog/toyota"]], "Vauxhall": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/vauxhall/"]], "Volkswagen": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/volkswagen/"]], "Abarth": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/abarth/"]], "Alfa Romeo": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/alfa-romeo/"]], "Alpine": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/alpine/"]], "Brightdrop": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/brightdrop/"]], "Buick": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/buick/"]], "Cadillac": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/cadillac/"]], "Chrysler": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/chrysler/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Chrysler"]], "Cupra": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/cupra/"]], "Dacia": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/dacia/"]], "Daewoo": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/daewoo/"]], "Daihatsu": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/daihatsu/"]], "Datsun": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/datsun/"]], "Dodge": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/dodge/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Dodge"]], "Eagle": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/eagle/"]], "ГАЗ": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/gaz/"], ["АвтоКаталог · грузовые", "https://existru.acat.online/catalogs/TRUCKS_NATIVE/GAZ"], ["АвтоКаталог · легковые", "https://existru.acat.online/catalogs/CARS_NATIVE/GAZ"]], "Genesis": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/genesis/"]], "Geo": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/geo/"]], "Holden": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/holden/"]], "Honda": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/honda/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Honda"]], "Hummer": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/hummer/"]], "Hyundai": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/hyundai/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Hyundai"]], "Infiniti": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/infiniti/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Infiniti"]], "Jeep": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/jeep/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Jeep"]], "Jetta": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/jetta/"]], "Kia": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/kia/"]], "Lancia": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/lancia/"]], "Land Rover": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/land-rover/"]], "Lexus": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/lexus/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Lexus"]], "Lincoln": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/lincoln/"]], "Maybach": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/maybach/"]], "Mazda": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/mazda/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Mazda"]], "Mercury": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/mercury/"]], "Merkur": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/merkur/"]], "MG": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/mg/"]], "MINI": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/mini/"]], "Mitsubishi": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/mitsubishi/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Mitsubishi"]], "Oldsmobile": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/oldsmobile/"]], "Plymouth": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/plymouth/"]], "Pontiac": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/pontiac/"]], "Ram": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/ram/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Ram"]], "Rising Auto": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/rising-auto/"]], "Roewe": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/roewe/"]], "Rolls-Royce": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/rolls-royce/"]], "Saab": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/saab/"]], "Saturn": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/saturn/"]], "Scion": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/scion/"]], "Smart": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/smart/"]], "SsangYong": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/ssangyong/"]], "Subaru": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/subaru/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Subaru"]], "Suzuki": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/suzuki/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Suzuki"]], "Tank": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/tank/"], ["ChinaCars", "https://chinacars.ru/tank"]], "Think": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/think/"]], "LADA": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/vaz/"], ["АвтоКаталог · легковые", "https://existru.acat.online/catalogs/CARS_NATIVE/VAZ"]], "Venucia": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/venucia/"]], "VinFast": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/vinfast/"]], "Volvo": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/volvo/"], ["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Volvo"]], "Will": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/will/"]], "Zinoro": [["7zap · схемы", "https://7zap.com/ru/catalog/cars/zinoro/"]], "Москвич": [["АвтоКаталог · АЗЛК", "https://existru.acat.online/catalogs/CARS_NATIVE/AZLK"], ["ChinaCars · Москвич 3", "https://chinacars.ru/jac/js4-moskvich-3"]], "ЗАЗ": [["АвтоКаталог · легковые", "https://existru.acat.online/catalogs/CARS_NATIVE/ZAZ"]], "ЗИЛ": [["АвтоКаталог · легковые", "https://existru.acat.online/catalogs/CARS_NATIVE/ZIL"]], "ИЖ": [["АвтоКаталог · легковые", "https://existru.acat.online/catalogs/CARS_NATIVE/IZH"]], "ЛуАЗ": [["АвтоКаталог · легковые", "https://existru.acat.online/catalogs/CARS_NATIVE/LUAZ"]], "КамАЗ": [["АвтоКаталог · грузовые", "https://existru.acat.online/catalogs/TRUCKS_NATIVE/KAMAZ"]], "МАЗ": [["АвтоКаталог · грузовые", "https://existru.acat.online/catalogs/TRUCKS_NATIVE/MAZ"]], "Урал": [["АвтоКаталог · грузовые", "https://existru.acat.online/catalogs/TRUCKS_NATIVE/URAL"]], "Scania": [["АвтоКаталог · грузовые", "https://existru.acat.online/catalogs/TRUCKS_FOREIGN/scania"]], "УАЗ": [["АвтоКаталог · легковые", "https://existru.acat.online/catalogs/CARS_NATIVE/UAZ"]], "Chery": [["ChinaCars", "https://chinacars.ru/chery"]], "EXEED": [["ChinaCars", "https://chinacars.ru/exeed"]], "Haval": [["ChinaCars", "https://chinacars.ru/gw-haval"]], "Jetour": [["ChinaCars", "https://chinacars.ru/jetour"]], "Jaecoo": [["ChinaCars", "https://chinacars.ru/jaecoo"]], "Geely": [["ChinaCars", "https://chinacars.ru/geely"]], "Li Auto": [["ChinaCars", "https://chinacars.ru/lixiang"]], "Changan": [["ChinaCars", "https://chinacars.ru/changan"]], "Omoda": [["ChinaCars · C5", "https://chinacars.ru/chery/omoda-c5"], ["ChinaCars · C7", "https://chinacars.ru/chery/omoda-c7"], ["ChinaCars · S5", "https://chinacars.ru/chery/omoda-s5"]], "ZX Auto": [["ChinaCars", "https://chinacars.ru/zx-auto"]], "Knewstar": [["ChinaCars", "https://chinacars.ru/knewstar"]], "BAIC": [["ChinaCars", "https://chinacars.ru/baic"]], "Kaiyi": [["ChinaCars", "https://chinacars.ru/kaiyi"]], "JAC": [["ChinaCars", "https://chinacars.ru/jac"]], "Voyah": [["ChinaCars", "https://chinacars.ru/voyah"]], "Zeekr": [["ChinaCars", "https://chinacars.ru/zeekr"]], "FAW": [["ChinaCars", "https://chinacars.ru/faw"]], "Lifan": [["ChinaCars", "https://chinacars.ru/lifan"]], "Tenet": [["ChinaCars", "https://chinacars.ru/tenet"]], "Brilliance": [["ChinaCars", "https://chinacars.ru/brilliance"]], "GAC": [["ChinaCars", "https://chinacars.ru/gac"]], "Sollers": [["ChinaCars", "https://chinacars.ru/sollers"]], "DongFeng": [["ChinaCars", "https://chinacars.ru/dongfeng"]], "BYD": [["ChinaCars", "https://chinacars.ru/byd"]], "Derways": [["ChinaCars", "https://chinacars.ru/derways"]], "Avatr": [["ChinaCars", "https://chinacars.ru/avatr"]], "Isuzu": [["PartSouq", "https://partsouq.com/en/catalog/genuine/locate?c=Isuzu"]]};
+const aliases={LADA:'лада ваз vaz',Toyota:'тойота тоёта',Hyundai:'хендай хундай хенде хендэ',Kia:'киа кия',Nissan:'ниссан нисан',BMW:'бмв',Audi:'ауди',Chevrolet:'шевроле шеви',Haval:'хавал хавейл хавэйл',Chery:'чери черри',EXEED:'эксид',Changan:'чанган',Geely:'джили',Ford:'форд',Volkswagen:'vw фольксваген фольцваген',Renault:'рено',Skoda:'шкода',Honda:'хонда',Mazda:'мазда',Mitsubishi:'мицубиси митсубиси мицубиши',Subaru:'субару',Opel:'опель',Lexus:'лексус',Volvo:'вольво',Omoda:'омода',Jaecoo:'джейку',Jetour:'джетур','Mercedes-Benz':'мерседес мерс','Li Auto':'лисян ли авто lixiang',Москвич:'азлк moskvich',ГАЗ:'газель gaz',УАЗ:'уаз uaz',Suzuki:'сузуки',Peugeot:'пежо',Citroen:'ситроен',Jeep:'джип',Porsche:'порше',Tank:'танк',Zeekr:'зикр','Land Rover':'ленд ровер рейндж ровер range rover',Infiniti:'инфинити',BYD:'бид',Daewoo:'дэу'};
+const units=[
+ ['ТО и фильтры','Сверьте код двигателя и дату выпуска.','Фильтр масляный|Фильтр воздушный двигателя|Фильтр салона|Фильтр топливный|Свечи зажигания|Ремень навесного оборудования|Щётки стеклоочистителя'],
+ ['Двигатель','Сверьте код мотора, объём и мощность.','Комплект цепи ГРМ|Комплект ремня ГРМ|Натяжитель цепи|Опора двигателя|Прокладка клапанной крышки|Масляный насос|Поршневые кольца|Турбокомпрессор'],
+ ['Тормоза','Уточните ось, диаметр диска и тип суппорта.','Колодки передние|Колодки задние|Диски тормозные передние|Диски тормозные задние|Суппорт|Тормозной барабан|Тормозной шланг|Датчик ABS'],
+ ['Подвеска','Проверьте ось, сторону и тип привода.','Амортизатор передний|Амортизатор задний|Рычаг подвески|Стойка стабилизатора|Втулка стабилизатора|Шаровая опора|Сайлентблок|Пружина подвески|Ступичный подшипник|Опора стойки'],
+ ['Рулевое','Сверьте тип усилителя, сторону и резьбу.','Рулевая рейка|Рулевая тяга|Наконечник рулевой тяги|Насос ГУР|Пыльник рулевой рейки'],
+ ['Трансмиссия','Сверьте индекс коробки и тип привода.','Комплект сцепления|Выжимной подшипник|Маховик|ШРУС наружный|ШРУС внутренний|Привод колеса|Фильтр АКПП|Опора КПП|Карданный вал'],
+ ['Охлаждение','Проверьте двигатель, коробку и наличие кондиционера.','Радиатор охлаждения|Помпа|Термостат|Расширительный бачок|Вентилятор радиатора|Патрубок радиатора|Радиатор отопителя|Компрессор кондиционера'],
+ ['Электрика','Сравните маркировку и разъём.','Стартер|Генератор|Катушка зажигания|Датчик коленвала|Датчик распредвала|Датчик давления масла|Мотор стеклоочистителя|Аккумулятор'],
+ ['Кузов и свет','Уточните тип кузова, сторону и рестайлинг.','Бампер передний|Бампер задний|Крыло переднее|Капот|Зеркало боковое|Фара левая|Фара правая|Задний фонарь|Решётка радиатора|Подкрылок'],
+ ['Топливо и выпуск','Сверьте тип топлива, двигатель и экологический класс.','Бензонасос|Топливная форсунка|ТНВД|Лямбда-зонд|Датчик массового расхода воздуха|Глушитель|Прокладка выпускного коллектора']
+];
+const [find,brandBox,modelBox,yearBox,trimBox,links,partBox,help]=['Find','Brand','Model','Year','Trim','Dest','Part','Hint'].map(k=>id('dir'+k));
+const brands=Object.keys(directoryData).sort((a,b)=>a.localeCompare(b,'ru'));
+const normalize=s=>s.toLowerCase().replace(/[-.\s]/g,'').replaceAll('ё','е');
+const allMakes=()=>brands.map(b=>[b,b]);
+options(yearBox,'Любой',opts('year'));
+function showDir(){
+ mode(false);form.hidden=true;id('freeMode').setAttribute('aria-pressed','false');
+ id('dirMode').setAttribute('aria-pressed','true');id('directory').hidden=false;
+}
+id('dirMode').onclick=showDir;
+let unit=0;
+function selectedMake(){return brandBox.value||(brandBox.disabled?clean(find.value):'')}
+function summary(){
+ const query=[selectedMake(),modelBox.value,yearBox.value,trimBox.value].filter(Boolean).join(' ');
+ help.textContent=[partBox.value,query].filter(Boolean).join(' · ')+'. '+units[unit][1]+' Совместимость проверьте по оригинальному номеру.';
+}
+function showBrand(){
+ const b=brandBox.value;
+ links.replaceChildren();
+ modelBox.value='';trimBox.value='';yearBox.value='';
+ id('dirList').replaceChildren(...(models[b]||'').split('|').filter(Boolean).map(v=>new Option(v,v)));
+ for(const [label,url] of directoryData[b]||[]){
+  const a=document.createElement('a');
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent=b+' · '+label;links.append(a);
+ }
+ 
+ summary();
+}
+function chooseBrand(b){
+ find.value='';options(brandBox,'Выберите марку',allMakes());brandBox.value=b;showBrand();
+}
+find.oninput=()=>{
+ const q=normalize(find.value);
+ const matches=brands.filter(b=>[b,...(aliases[b]||'').split(' ')].some(v=>normalize(v).includes(q)));
+ options(brandBox,matches.length?'Выберите марку':'Марка не найдена',matches.map(v=>[v,v]));
+ const exact=matches.find(b=>normalize(b)===q||q&&normalize(aliases[b]||'')===q);
+ if(exact||matches.length===1)brandBox.value=exact||matches[0];
+ showBrand();
+ if(!matches.length)links.textContent='Для этой марки нет отдельной ссылки. Введите модель ниже для поиска в магазинах.';
+ else if(q&&!brandBox.value)links.textContent='Выберите марку из списка ('+matches.length+').';
+};
+brandBox.onchange=showBrand;
+for(const b of ['LADA','Kia','Toyota','Hyundai','Haval','BMW','EXEED'])id('dirQuick').append(act(b,()=>chooseBrand(b)));
+function selectUnit(i){
+ unit=i;
+ Array.from(id('dirGroups').children).forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+ const items=units[i][2].split('|');
+ partBox.replaceChildren(...items.map(v=>new Option(v,v)));summary();
+}
+units.forEach(([label],i)=>id('dirGroups').append(act(label,()=>selectUnit(i))));
+for(const el of [modelBox,trimBox,yearBox,partBox])el.oninput=summary;
+id('dirGo').onclick=()=>{
+ if(!selectedMake()){help.textContent='Выберите марку автомобиля.';brandBox.focus();return}
+ if(!modelBox.value.trim()){help.textContent='Введите модель автомобиля.';modelBox.focus();return}
+ const v=[selectedMake(),clean(modelBox.value),yearBox.value,clean(trimBox.value)].filter(Boolean).join(' ');
+ if(v.length>90||/\b[A-HJ-NPR-Z0-9]{17}\b|@|(?:\+7|8)[ ()-]*(?:\d[ ()-]*){10}\b/i.test(v)){help.textContent='Оставьте только модель и модификацию, без VIN и контактов.';return}
+ mode(false);edited=true;name.value=partBox.value;auto.value=v;show();name.focus();
+};
+id('dirCount').textContent=brands.length+' марок';
+chooseBrand(id('brand').value);
+modelBox.value=id('model').value;yearBox.value=id('year').value;
+selectUnit(0);showDir();
 function reveal(){if(location.hash==='#parts'){panel.open=true;panel.scrollIntoView({block:'start'})}}
 window.addEventListener('hashchange',reveal);reveal()})();
 </script></body></html>
