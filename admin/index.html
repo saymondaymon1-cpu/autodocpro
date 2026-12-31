@@ -1,0 +1,56 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://autodocpro-stats.saymondaymon1.workers.dev; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Статистика · AutoDocPro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1019;color:#edf3fd;font:16px/1.45 system-ui}main{max-width:830px;margin:auto;padding:6vh 18px}b{color:#ff9960}header,form,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}h1{font-size:clamp(25px,5vw,36px);letter-spacing:-1px}button,input,select{border-radius:12px;border:1px solid #374357;padding:13px;background:#172232;font:inherit;color:inherit;min-width:0}input{flex:1 1 200px}button{cursor:pointer}form button{background:#ff995c;color:#131925;font-weight:700}article,figure{background:#161f2e;padding:16px;border-radius:16px;margin:0}strong{display:block;font-size:28px;color:white}p,article,small{color:#adbed3}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:10px;margin:18px 0}#plot{display:flex;height:118px;gap:3px;align-items:end;margin:12px 0}#plot i{background:#ff995c;flex:1;border-radius:4px 4px 0 0}#plot i:hover{background:white}small{display:block}table{width:100%;margin-top:20px;text-align:left;border-collapse:collapse}td,th{padding:8px 0;border-bottom:1px solid #293648}td:last-child,th:last-child{text-align:right}[hidden]{display:none}
+</style>
+<main><header><b>AutoDocPro</b><span>Кабинет владельца</span></header>
+<h1>Регистрации и активность</h1>
+<form method="post"><input type="password" required autocomplete="off" minlength="32" placeholder="Ключ владельца" aria-label="Ключ владельца"><button>Войти</button></form>
+<p role="status" id="statusText"></p>
+<section hidden><nav><select aria-label="Период"><option value="1">Сегодня</option><option value="7" selected>7 дней</option><option value="30">30 дней</option></select><button id="refresh">Обновить</button><button id="logout">Выйти</button></nav>
+<div id="cards"></div><figure>Новые регистрации по дням<div id="plot"></div><small id="dates"></small></figure>
+<p>Всего учтено профилей с запуска статистики. Профили без известной даты регистрации входят только в общий итог. Активность определяется по событиям за последние 5 минут.</p>
+<table><thead><tr><th>Дата по Москве</th><th>Регистрации</th></tr></thead><tbody></tbody></table></section></main>
+<script>
+const endpoint='https://autodocpro-stats.saymondaymon1.workers.dev'
+const $=q=>document.querySelector(q)
+let key='',data,version=0
+function draw(){
+ const n=Number($('select').value)
+ const days=Array.from({length:n},(_,i)=>new Date(data.time+10800000-(n-i-1)*86400000).toISOString().slice(0,10))
+ const values=days.map(day=>data.history.find(r=>r.day===day)?.n||0)
+ const sum=kind=>data.events.reduce((s,r)=>s+(days.includes(r.day)&&r.kind===kind?r.n:0),0)
+ const stats={'Всего профилей':data.total,'Активны за 5 мин':data.online,'Новые за период':values.reduce((a,b)=>a+b,0),'Без даты регистрации':data.total-data.confirmed,'Загрузки страниц':sum('page'),'Ответы профилям':sum('answer'),'Ответы гостям':sum('guest')}
+ $('#cards').replaceChildren()
+ for(const [label,num] of Object.entries(stats)){
+ const box=document.createElement('article'),value=document.createElement('strong')
+ value.textContent=num;box.append(label,value);$('#cards').append(box)
+ }
+ $('#plot').replaceChildren();$('tbody').replaceChildren()
+ const peak=Math.max(1,...values)
+ days.forEach((day,i)=>{
+ const bar=document.createElement('i');bar.title=day+' · '+values[i];bar.style.height=values[i]?100*values[i]/peak+'%':'1px';$('#plot').append(bar)
+ const row=$('tbody').insertRow(0);row.insertCell().textContent=day.split('-').reverse().join('.');row.insertCell().textContent=values[i]
+ })
+ $('#dates').textContent=days[0]+' — '+days.at(-1)+' · максимум '+Math.max(...values)
+}
+function clearPanel(){version++;key='';data=null;$('section').hidden=true;$('form').hidden=false;$('input').value='';$('#statusText').textContent='';for(const id of ['#cards','#plot','#dates','tbody'])$(id).replaceChildren()}
+async function refresh(){
+ const request=++version
+ $('#statusText').textContent='Загрузка…'
+ try{
+ if(!endpoint)throw Error('База статистики ещё не подключена.')
+ const r=await fetch(endpoint+'/summary',{method:'POST',headers:{Authorization:'Bearer '+key},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)})
+ if(!r.ok)throw Error(r.status===403?'Проверьте ключ владельца.':'Сервис временно недоступен.')
+ const result=await r.json()
+ if(version!==request)return
+ data=result;draw();$('section').hidden=false;$('form').hidden=true
+ $('#statusText').textContent='Обновлено '+new Date(data.time).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК'
+ }catch(e){if(version===request){clearPanel();$('#statusText').textContent=e.message}}
+}
+$('form').onsubmit=e=>{e.preventDefault();key=$('input').value.trim();$('input').value='';refresh()}
+$('select').onchange=draw;$('#refresh').onclick=refresh;$('#logout').onclick=clearPanel
+window.addEventListener('pagehide',clearPanel)
+</script></html>
