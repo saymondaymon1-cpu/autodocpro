@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Как описать стук в машине мастеру | AutoDocPro</title>
+<meta name="description" content="Составьте понятное сообщение в автосервис. Укажите, где слышен звук, когда он возникает и как долго длится. Бесплатно, без регистрации.">
+<link rel="canonical" href="https://saymondaymon1-cpu.github.io/autodocpro/noise.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b111a;color:#f5f7fb;font:16px/1.45 system-ui}main{max-width:620px;margin:auto;padding:20px 16px 40px}a{color:#bbdaff;text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center;font-size:14px}header a:first-child{font-size:19px;color:white;font-weight:800;text-decoration:none}b,em{color:#ffa35c}em{letter-spacing:-1px;margin-right:5px}h1{font-size:clamp(26px,6vw,34px);line-height:1.13;margin:28px 0 10px;letter-spacing:-.7px}p{color:#c1cedd;margin:8px 0 16px;font-size:15px}fieldset{border:0;margin:18px 0;padding:0;min-width:0}legend,label{font-weight:650;padding:0 0 8px}label{display:block}button,input,textarea{font:inherit;color:inherit;background:#162130;border:1px solid #46576c;border-radius:12px;padding:11px;width:100%}button{cursor:pointer;font-weight:650;min-height:44px}.options{display:flex;gap:7px;flex-wrap:wrap}.options button{width:auto;border-radius:25px;padding:8px 13px;font-size:15px;font-weight:500}.options [aria-pressed=true]{color:#ffbf88;background:#402b22;border-color:#ff994c}section{margin:22px 0 15px;padding:16px;border:1px solid #344354;border-radius:18px;background:#141e2b}textarea{background:#0b131e;resize:vertical;display:block;margin:4px 0 12px}.primary{background:#ff994c;color:#151c27;border:none}#status{display:block;color:#ffca9e;font-size:14px}#status:not(:empty){margin-top:8px}footer{display:grid;gap:14px;text-align:center}#reset{color:#bfd1e7;border:none;background:none;width:auto;font-size:14px}section div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap}summary{cursor:pointer;color:#b9d8ff;padding:8px 0}:focus-visible{outline:3px solid #88cfff;outline-offset:2px}
+</style></head>
+<body><main>
+<header><a href="./"><em>///</em>AutoDocPro</a><a href="https://max.ru/channel_AutoDocPro">Канал в MAX ↗</a></header>
+<h1>Как описать стук мастеру?</h1>
+<p>Выберите, что заметили. Ниже появится текст для записи в сервис. Данные остаются на этой странице, пока вы сами их не скопируете.</p>
+<details><summary>Посмотреть пример</summary><p>Skoda Octavia, 2017 г. После ночной стоянки справа сзади глухо стучит на первых двух неровностях. Через пять минут звук исчезает.</p></details>
+<noscript>Для составления текста включите JavaScript или используйте пример выше.</noscript>
+<div id="fields"></div>
+<label for="car">Модель, год и пробег</label><input id="car" maxlength="70" placeholder="Например, Rio 2018, 92 000 км" autocomplete="off">
+<label for="extra" style="margin-top:16px">Что ещё заметили?</label><input id="extra" maxlength="180" placeholder="Через пять минут становится тихо" autocomplete="off">
+<p>Не указывайте VIN, госномер и контакты.</p>
+<section><div><label for="message">Сообщение мастеру</label><button id="reset">Сбросить</button></div>
+<textarea id="message" rows="7" readonly placeholder="Выберите звук или добавьте наблюдение выше"></textarea>
+<button class="primary" id="copy">Скопировать текст</button><span role="status" id="status"></span></section>
+<footer><a href="./#chat">Задать вопрос на сайте AutoDocPro</a><a href="https://max.ru/channel_AutoDocPro">Подписаться на AutoDocPro в MAX ↗</a></footer>
+</main><script>
+const el=id=>document.getElementById(id)
+const groups=[
+ ['Что слышно?','Звук',['Глухой стук','Щелчок','Скрип','Гул','Дребезг']],
+ ['Откуда слышно?','Откуда',['Спереди слева','Спереди справа','Сзади слева','Сзади справа','Под капотом','В салоне','Неясно']],
+ ['Когда возникает? Можно выбрать несколько','Условия',['После стоянки','На прогретой машине','На неровностях','На повороте','При торможении','При разгоне','На холостых']]
+]
+const message=el('message'),statusLine=el('status')
+function update(){
+ const parts=[]
+ if(el('car').value.trim())parts.push('Автомобиль: '+el('car').value.trim())
+ document.querySelectorAll('fieldset').forEach((group,i)=>{
+ const items=Array.from(group.querySelectorAll('[aria-pressed=true]'),b=>b.textContent.toLowerCase())
+ if(items.length)parts.push(groups[i][1]+': '+items.join(', '))
+ })
+ if(el('extra').value.trim())parts.push(el('extra').value.trim())
+ message.value=parts.length?['Здравствуйте! Хочу записаться на диагностику.',...parts,'Подскажите, когда можно приехать и сколько стоит диагностика? Дополнительные работы прошу сначала согласовать со мной.'].join('\n'):''
+ statusLine.textContent=''
+}
+groups.forEach(([title,,items],i)=>{
+ const field=document.createElement('fieldset'),legend=document.createElement('legend'),options=document.createElement('div')
+ legend.textContent=title
+ options.className='options'
+ for(const item of items){
+ const b=document.createElement('button')
+ b.textContent=item
+ b.setAttribute('aria-pressed','false')
+ b.onclick=()=>{
+ const next=b.getAttribute('aria-pressed')!=='true'
+ if(i!==2)for(const other of options.children)other.setAttribute('aria-pressed','false')
+ b.setAttribute('aria-pressed',String(next))
+ update()
+ }
+ options.append(b)
+ }
+ field.append(legend,options)
+ el('fields').append(field)
+})
+el('car').oninput=el('extra').oninput=update
+el('reset').onclick=()=>{
+ document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'))
+ el('car').value=el('extra').value=''
+ update()
+}
+el('copy').onclick=async()=>{
+ if(!message.value){statusLine.textContent='Сначала выберите звук или заполните одно из полей.';return}
+ try{await navigator.clipboard.writeText(message.value);statusLine.textContent='Скопировано. Вставьте текст в чат с мастером.'}
+ catch{message.focus();message.select();statusLine.textContent='Текст выделен. Выберите «Копировать» в меню устройства.'}
+}
+update()
+</script></body></html>
